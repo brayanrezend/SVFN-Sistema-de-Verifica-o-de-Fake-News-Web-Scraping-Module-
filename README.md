@@ -23,6 +23,8 @@ O crawler é desenvolvido com **Python + Scrapy**, e pode ser executado tanto lo
 
 ## 🛠️ Instalação Local
 
+Crie a pasta content/img/news na raiz do projeto
+
 Rode na raiz - docker compose up -d
 
 Rode dentro de crawling - docker build -t svfn/crawler .
