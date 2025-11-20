@@ -1,0 +1,30 @@
+version: '3.5'
+
+services:
+  svfn-mysql:
+    image: mysql:5.7.42-debian
+    restart: always
+    container_name: svfn-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=svfn
+    volumes:
+      - type: bind
+        source: ./mysql_data/
+        target: /var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  svfn-crawler:
+    build:
+      context: ./crawling
+      dockerfile: Dockerfile
+    container_name: svfn-crawler
+    depends_on:
+      - svfn-mysql
+    volumes:
+      - ./content/img/news:/app/content/img/news
+      - ./config.json:/app/config.json:ro
+    environment:
+      - TZ=America/Sao_Paulo
+    command: ["python", "main.py"]

@@ -1,0 +1,8 @@
+{
+  "db": {
+    "host": "host.docker.internal",
+    "database": "svfn",
+    "user": "root",
+    "password": "root"
+  }
+}

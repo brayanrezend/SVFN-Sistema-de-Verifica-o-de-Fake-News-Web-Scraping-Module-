@@ -1,0 +1,12 @@
+Scrapy==2.9.0
+Twisted==22.10.0
+mysql-connector-python==8.0.33
+pytz==2024.1
+requests==2.31.0
+bleach==6.0.0
+pillow==10.2.0
+lxml==4.9.2
+service-identity==23.1.0
+pyOpenSSL==23.2.0
+w3lib==2.1.1
+cssselect==1.2.0
